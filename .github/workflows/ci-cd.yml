@@ -71,7 +71,7 @@ jobs:
       - name: Push da imagem para o Docker Hub
         if: github.event_name == 'push' && github.ref == 'refs/heads/main'
         run: |
-          REPO=${{ secrets.DOCKERHUB_USER }}/$IMAGE_NAME
+          REPO=$IMAGE_NAME
           docker tag $IMAGE_NAME:ci $REPO:latest
           docker tag $IMAGE_NAME:ci $REPO:${{ github.sha }}
           docker push $REPO:latest
