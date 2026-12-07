@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>MovieFlix</title>
+<style>
+  body { font-family: system-ui, sans-serif; background:#141414; color:#eee; margin:0; }
+  header { background:#000; padding:16px 24px; color:#e50914; font-size:1.6rem; font-weight:700; }
+  main { max-width:900px; margin:24px auto; padding:0 16px; }
+  form { display:flex; flex-wrap:wrap; gap:8px; margin-bottom:24px; }
+  input, select, button { padding:8px 10px; border-radius:4px; border:1px solid #444; background:#222; color:#eee; }
+  button { background:#e50914; border:none; cursor:pointer; }
+  .card { background:#1f1f1f; border-radius:6px; padding:12px 16px; margin-bottom:10px; display:flex; justify-content:space-between; align-items:center; gap:12px; flex-wrap:wrap; }
+  .meta { color:#aaa; font-size:.9rem; }
+  .rate { display:flex; gap:6px; align-items:center; }
+</style>
+</head>
+<body>
+<header>MovieFlix</header>
+<main>
+  <h2>Cadastrar filme</h2>
+  <form id="movie-form">
+    <input name="titulo" placeholder="Título" required>
+    <input name="genero" placeholder="Gênero" required>
+    <input name="anoLancamento" type="number" placeholder="Ano" min="1888" max="2100">
+    <input name="diretor" placeholder="Diretor">
+    <button type="submit">Cadastrar</button>
+  </form>
+
+  <h2>Filmes</h2>
+  <div id="movies"></div>
+</main>
+
+<script>
+async function load() {
+  const res = await fetch('/api/filmes');
+  const filmes = await res.json();
+  const el = document.getElementById('movies');
+  el.innerHTML = '';
+  if (!filmes.length) el.textContent = 'Nenhum filme cadastrado ainda.';
+  for (const filme of filmes) {
+    const avg = filme.mediaAvaliacao == null ? 'sem notas' : filme.mediaAvaliacao.toFixed(2) + ' (' + filme.quantidadeAvaliacoes + ')';
+    const div = document.createElement('div');
+    div.className = 'card';
+    const info = document.createElement('div');
+    const t = document.createElement('strong'); t.textContent = filme.titulo;
+    const meta = document.createElement('div'); meta.className = 'meta';
+    meta.textContent = [filme.genero, filme.anoLancamento, filme.diretor].filter(Boolean).join(' | ') + ' | nota: ' + avg;
+    info.append(t, meta);
+    const rate = document.createElement('div'); rate.className = 'rate';
+    const sel = document.createElement('select');
+    for (let i = 1; i <= 5; i++) { const o = document.createElement('option'); o.value = i; o.textContent = i + ' *'; sel.append(o); }
+    const btn = document.createElement('button'); btn.textContent = 'Avaliar';
+    btn.onclick = async () => {
+      await fetch('/api/filmes/' + filme.id + '/avaliacoes', {
+        method: 'POST', headers: {'Content-Type': 'application/json'},
+        body: JSON.stringify({score: Number(sel.value), avaliador: 'web'})
+      });
+      load();
+    };
+    rate.append(sel, btn);
+    div.append(info, rate);
+    el.append(div);
+  }
+}
+document.getElementById('movie-form').addEventListener('submit', async e => {
+  e.preventDefault();
+  const f = new FormData(e.target);
+  const body = Object.fromEntries(f.entries());
+  body.anoLancamento = body.anoLancamento ? Number(body.anoLancamento) : null;
+  await fetch('/api/filmes', { method: 'POST', headers: {'Content-Type': 'application/json'}, body: JSON.stringify(body) });
+  e.target.reset();
+  load();
+});
+load();
+</script>
+</body>
+</html>
