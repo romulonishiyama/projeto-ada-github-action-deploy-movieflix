@@ -19,7 +19,7 @@ services:
 
   app:
     build: .
-    image: ${DOCKERHUB_USERNAME}/movieflix:latest
+    image: ${DOCKERHUB_USERNAME:local}/movieflix:latest
     environment:
       SPRING_DATASOURCE_URL: jdbc:postgresql://db:5432/movieflix
       SPRING_DATASOURCE_USERNAME: movieflix
