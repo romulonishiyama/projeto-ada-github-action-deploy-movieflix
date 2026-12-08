@@ -78,7 +78,8 @@ Workflow: `.github/workflows/ci-cd.yml` (roda em push/PR para `main`).
 1. `mvn verify` (JUnit).
 2. Build da imagem Docker.
 3. Smoke test: sobe o container ao lado de um Postgres (service container) e espera `/actuator/health` retornar `UP`.
-4. Push para o Docker Hub (`:latest` e `:<sha>`), **somente em push na `main`**.
+4. Build multi-arquitetura com Docker Buildx/QEMU (`linux/amd64` e `linux/arm64`).
+5. Push para o Docker Hub (`:latest` e `:<sha>`), **somente em push na `main`**.
 
 Configure em *Settings → Secrets and variables → Actions*:
 
