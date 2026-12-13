@@ -6,8 +6,10 @@ RUN mvn -B dependency:go-offline
 COPY src ./src
 RUN mvn -B -q package -DskipTests
 
-RUN apk add --no-cache curl
-RUN curl -I https://www.google.com
+RUN apt-get update \
+    && apt-get install -y --no-install-recommends curl \
+    && rm -rf /var/lib/apt/lists/*
+RUN curl -I --fail --show-error --location https://www.google.com
 
 FROM eclipse-temurin:21-jre
 
