@@ -1,6 +1,8 @@
 # MovieFlix
 
-Aplicação de cadastro e avaliação de filmes com API REST e dashboard analítico. O projeto também demonstra um fluxo de dados **Data Lake → Staging → Data Warehouse → Data Mart**.
+MovieFlix é uma aplicação web para cadastrar filmes e registrar avaliações, com API REST e dashboard de indicadores. No Docker Compose, o Nginx atua como proxy reverso para a aplicação Spring Boot, que persiste os dados operacionais no PostgreSQL.
+
+Para análises, os CSVs em `datalake/` são carregados pelo ETL em uma área de Staging, validados e transformados no Data Warehouse; views do Data Mart alimentam o dashboard e as consultas SQL. Os metadados dos filmes podem ser coletados da OMDb; usuários e avaliações são fontes CSV separadas. A aplicação é empacotada em container e testada/publicada pelo GitHub Actions.
 
 ## Tecnologias
 
