@@ -14,13 +14,15 @@ CREATE SCHEMA IF NOT EXISTS mart;
 
 -- ---------- STAGING ----------
 CREATE TABLE IF NOT EXISTS stg.filmes (
-    filme_id TEXT, titulo TEXT, genero TEXT, ano_lancamento TEXT, diretor TEXT, imdb_id TEXT
+    filme_id TEXT, imdb_id TEXT, titulo TEXT, ano_lancamento TEXT, genero TEXT,
+    diretor TEXT, duracao_minutos TEXT, pais TEXT, nota_imdb TEXT
 );
 CREATE TABLE IF NOT EXISTS stg.usuarios (
-    usuario_id TEXT, nome TEXT, idade TEXT, pais TEXT
+    usuario_id TEXT, nome_completo TEXT, email TEXT, idade TEXT, pais TEXT,
+    plano_assinatura TEXT, data_cadastro TEXT
 );
 CREATE TABLE IF NOT EXISTS stg.avaliacoes (
-    avaliacao_id TEXT, usuario_id TEXT, filme_id TEXT, nota TEXT, data_avaliacao TEXT
+    avaliacao_id TEXT, usuario_id TEXT, filme_id TEXT, nota TEXT, assistido_em TEXT, dispositivo TEXT
 );
 
 -- ---------- DATA WAREHOUSE ----------
@@ -30,22 +32,29 @@ CREATE TABLE IF NOT EXISTS dw.filmes (
     genero         VARCHAR(50)  NOT NULL,
     ano_lancamento  SMALLINT,
     diretor      VARCHAR(120),
-    imdb_id       VARCHAR(20)
+    imdb_id       VARCHAR(20) NOT NULL,
+    runtime_minutes SMALLINT,
+    country VARCHAR(200),
+    imdb_rating NUMERIC(3, 1) CHECK (imdb_rating BETWEEN 0 AND 10)
 );
 
 CREATE TABLE IF NOT EXISTS dw.usuarios (
     usuario_id   INTEGER PRIMARY KEY,
     nome      VARCHAR(120) NOT NULL,
     idade       SMALLINT NOT NULL CHECK (idade BETWEEN 5 AND 120),
-    pais   VARCHAR(60)  NOT NULL
+    pais   VARCHAR(60)  NOT NULL,
+    email VARCHAR(200),
+    plano_assinatura VARCHAR(30),
+    data_cadastro DATE
 );
 
 CREATE TABLE IF NOT EXISTS dw.avaliacoes (
     avaliacao_id INTEGER PRIMARY KEY,
     usuario_id   INTEGER  NOT NULL REFERENCES dw.usuarios(usuario_id),
     filme_id  INTEGER  NOT NULL REFERENCES dw.filmes(filme_id),
-    nota    SMALLINT NOT NULL CHECK (nota BETWEEN 1 AND 5),
-    data_avaliacao  DATE     NOT NULL,
+    nota    NUMERIC(4, 2) NOT NULL CHECK (nota BETWEEN 0 AND 5),
+    data_avaliacao TIMESTAMPTZ NOT NULL,
+    dispositivo VARCHAR(40),
     UNIQUE (usuario_id, filme_id)
 );
 

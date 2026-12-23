@@ -1,301 +1,52 @@
-usuario_id,nome,idade,pais
-1,Carla Souza,14,United States
-2,Nicolas Pereira,25,Portugal
-3,Olivia Oliveira,47,United States
-4,Isabela Silva,16,Japan
-5,Isabela Almeida,50,Brazil
-6,Joao Gomes,20,Japan
-7,Karina Silva,46,Portugal
-8,Yara Silva,42,Brazil
-9,Lucas Santos,16,Germany
-10,Gabriela Almeida,26,United States
-11,Bruno Ribeiro,22,Portugal
-12,Karina Santos,35,Portugal
-13,Bruno Martins,47,Brazil
-14,Carla Oliveira,43,Brazil
-15,Wanda Pereira,44,Brazil
-16,Felipe Oliveira,21,Spain
-17,Ana Gomes,30,United States
-18,Joao Carvalho,23,Argentina
-19,Diego Silva,45,Canada
-20,Pedro Carvalho,51,Japan
-21,Gabriela Lima,25,Brazil
-22,Hugo Carvalho,36,United States
-23,Olivia Lima,30,Germany
-24,Gabriela Gomes,41,Canada
-25,Gabriela Silva,28,Brazil
-26,Marina Gomes,50,Spain
-27,Quenia Ribeiro,46,Portugal
-28,Isabela Carvalho,27,Canada
-29,Felipe Martins,33,Japan
-30,Lucas Costa,57,Brazil
-31,Wanda Martins,31,Brazil
-32,Tiago Ribeiro,32,Spain
-33,Elisa Silva,15,Brazil
-34,Gabriela Oliveira,49,Canada
-35,Ursula Oliveira,26,United States
-36,Joao Silva,57,Portugal
-37,Olivia Santos,40,Japan
-38,Rafael Silva,30,Brazil
-39,Olivia Carvalho,36,Portugal
-40,Lucas Pereira,22,Brazil
-41,Joao Ribeiro,31,Brazil
-42,Bruno Costa,24,Brazil
-43,Gabriela Santos,13,Spain
-44,Bruno Martins,36,Brazil
-45,Tiago Costa,32,Portugal
-46,Gabriela Martins,45,Brazil
-47,Nicolas Martins,16,Spain
-48,Vitor Pereira,39,Brazil
-49,Lucas Souza,26,Canada
-50,Vitor Silva,35,Brazil
-51,Rafael Martins,26,Portugal
-52,Marina Silva,40,Brazil
-53,Sofia Gomes,24,Brazil
-54,Yara Silva,26,Germany
-55,Tiago Ribeiro,33,Brazil
-56,Sofia Almeida,34,Brazil
-57,Diego Almeida,19,Japan
-58,Nicolas Costa,31,Brazil
-59,Bruno Santos,34,Brazil
-60,Carla Lima,59,Brazil
-61,Tiago Santos,50,Brazil
-62,Nicolas Costa,74,Brazil
-63,Felipe Pereira,24,Argentina
-64,Rafael Pereira,33,Portugal
-65,Bruno Santos,26,Brazil
-66,Sofia Souza,46,United States
-67,Karina Carvalho,49,Brazil
-68,Nicolas Carvalho,36,United States
-69,Karina Ribeiro,39,Spain
-70,Rafael Silva,42,United States
-71,Felipe Costa,28,Brazil
-72,Vitor Gomes,30,Brazil
-73,Bruno Oliveira,21,Brazil
-74,Isabela Silva,37,Brazil
-75,Isabela Santos,37,Brazil
-76,Wanda Ribeiro,28,Canada
-77,Nicolas Santos,34,Brazil
-78,Wanda Lima,43,Brazil
-79,Quenia Costa,13,Spain
-80,Carla Santos,47,Canada
-81,Olivia Almeida,57,United States
-82,Joao Oliveira,42,Argentina
-83,Karina Souza,27,Portugal
-84,Ursula Costa,36,Canada
-85,Gabriela Costa,35,Portugal
-86,Sofia Costa,29,Brazil
-87,Rafael Almeida,55,Germany
-88,Nicolas Carvalho,28,Brazil
-89,Ana Carvalho,19,Brazil
-90,Sofia Ribeiro,35,Brazil
-91,Olivia Costa,25,Brazil
-92,Wanda Pereira,13,Brazil
-93,Sofia Souza,13,United States
-94,Bruno Costa,49,Portugal
-95,Bruno Santos,16,Spain
-96,Diego Pereira,34,Portugal
-97,Olivia Costa,21,Japan
-98,Karina Martins,43,Brazil
-99,Bruno Pereira,25,Germany
-100,Sofia Costa,28,Brazil
-101,Wanda Gomes,43,Brazil
-102,Pedro Santos,27,United States
-103,Nicolas Oliveira,32,Brazil
-104,Hugo Ribeiro,17,Japan
-105,Vitor Lima,47,Brazil
-106,Hugo Almeida,24,Brazil
-107,Tiago Lima,19,Brazil
-108,Vitor Carvalho,44,Brazil
-109,Yara Pereira,36,Brazil
-110,Sofia Martins,29,Canada
-111,Gabriela Martins,33,Mexico
-112,Hugo Gomes,39,Argentina
-113,Lucas Martins,29,Canada
-114,Vitor Oliveira,33,Portugal
-115,Diego Pereira,15,Spain
-116,Gabriela Oliveira,31,Portugal
-117,Yara Pereira,42,Mexico
-118,Elisa Santos,30,Brazil
-119,Gabriela Gomes,55,United States
-120,Gabriela Pereira,21,Brazil
-121,Pedro Gomes,38,Brazil
-122,Hugo Martins,30,United States
-123,Carla Lima,14,Japan
-124,Pedro Silva,13,Canada
-125,Olivia Ribeiro,42,Brazil
-126,Bruno Santos,29,Brazil
-127,Elisa Pereira,26,Brazil
-128,Nicolas Almeida,32,United States
-129,Olivia Martins,43,Portugal
-130,Ursula Souza,28,Brazil
-131,Vitor Almeida,13,Mexico
-132,Elisa Santos,39,Brazil
-133,Tiago Silva,29,United States
-134,Ursula Pereira,34,Brazil
-135,Elisa Souza,57,Brazil
-136,Marina Silva,25,Brazil
-137,Rafael Carvalho,15,Japan
-138,Wanda Pereira,40,Brazil
-139,Sofia Santos,33,United States
-140,Elisa Ribeiro,25,Portugal
-141,Hugo Silva,37,United States
-142,Nicolas Ribeiro,20,Portugal
-143,Ana Lima,42,United States
-144,Nicolas Gomes,28,Mexico
-145,Elisa Lima,27,Brazil
-146,Rafael Almeida,22,Germany
-147,Elisa Souza,35,Brazil
-148,Wanda Martins,29,United States
-149,Wanda Almeida,13,United States
-150,Marina Almeida,16,Japan
-151,Joao Oliveira,37,Canada
-152,Pedro Ribeiro,38,Canada
-153,Sofia Gomes,37,Germany
-154,Karina Costa,47,United States
-155,Vitor Gomes,48,United States
-156,Ursula Silva,28,Brazil
-157,Pedro Oliveira,26,United States
-158,Diego Gomes,38,Portugal
-159,Felipe Pereira,32,United States
-160,Rafael Lima,30,Portugal
-161,Elisa Santos,22,Portugal
-162,Isabela Santos,43,Argentina
-163,Lucas Martins,31,Portugal
-164,Lucas Lima,33,Brazil
-165,Quenia Oliveira,33,Brazil
-166,Ana Gomes,40,United States
-167,Quenia Silva,24,Portugal
-168,Sofia Almeida,55,Mexico
-169,Joao Gomes,45,Spain
-170,Felipe Costa,39,Brazil
-171,Vitor Costa,42,Mexico
-172,Bruno Oliveira,45,Canada
-173,Felipe Almeida,32,Portugal
-174,Quenia Gomes,57,United States
-175,Nicolas Carvalho,20,United States
-176,Hugo Pereira,14,Japan
-177,Felipe Almeida,64,Brazil
-178,Gabriela Pereira,14,Brazil
-179,Felipe Pereira,33,Portugal
-180,Gabriela Costa,25,United States
-181,Isabela Gomes,43,Brazil
-182,Felipe Ribeiro,46,Mexico
-183,Ursula Lima,37,Brazil
-184,Marina Silva,27,Brazil
-185,Tiago Carvalho,42,Mexico
-186,Wanda Oliveira,27,Japan
-187,Olivia Martins,38,Brazil
-188,Lucas Silva,50,Brazil
-189,Pedro Ribeiro,51,Brazil
-190,Ana Martins,29,United States
-191,Sofia Silva,27,Brazil
-192,Bruno Ribeiro,51,Brazil
-193,Ursula Costa,13,Brazil
-194,Olivia Silva,58,Brazil
-195,Ursula Gomes,20,Spain
-196,Nicolas Martins,27,United States
-197,Tiago Ribeiro,36,United States
-198,Gabriela Ribeiro,49,Brazil
-199,Gabriela Silva,48,Germany
-200,Yara Santos,39,United States
-201,Quenia Silva,13,United States
-202,Isabela Costa,32,Brazil
-203,Isabela Almeida,23,Spain
-204,Bruno Carvalho,32,Brazil
-205,Nicolas Ribeiro,28,Portugal
-206,Hugo Souza,42,United States
-207,Quenia Almeida,18,Mexico
-208,Isabela Pereira,39,United States
-209,Sofia Ribeiro,25,Spain
-210,Hugo Ribeiro,32,Japan
-211,Lucas Carvalho,24,Brazil
-212,Joao Almeida,35,Brazil
-213,Quenia Ribeiro,36,United States
-214,Carla Silva,39,United States
-215,Joao Lima,19,United States
-216,Carla Santos,44,Brazil
-217,Olivia Martins,39,United States
-218,Ana Silva,35,Mexico
-219,Isabela Costa,42,Mexico
-220,Wanda Martins,58,Canada
-221,Elisa Pereira,41,Canada
-222,Carla Silva,31,Germany
-223,Ana Oliveira,26,United States
-224,Tiago Carvalho,25,Germany
-225,Ursula Almeida,19,Portugal
-226,Lucas Oliveira,13,Portugal
-227,Marina Ribeiro,24,United States
-228,Lucas Souza,31,Spain
-229,Yara Almeida,47,Argentina
-230,Ursula Souza,60,Argentina
-231,Joao Ribeiro,29,Spain
-232,Wanda Oliveira,22,Canada
-233,Diego Costa,40,Germany
-234,Sofia Oliveira,37,Brazil
-235,Pedro Lima,17,Portugal
-236,Ana Carvalho,33,Canada
-237,Diego Almeida,44,United States
-238,Olivia Ribeiro,13,Portugal
-239,Vitor Gomes,26,Spain
-240,Marina Santos,18,Brazil
-241,Isabela Costa,44,Spain
-242,Isabela Gomes,27,Portugal
-243,Carla Gomes,21,United States
-244,Ursula Martins,40,Japan
-245,Marina Pereira,13,United States
-246,Bruno Oliveira,13,Brazil
-247,Gabriela Costa,42,Brazil
-248,Diego Oliveira,27,Brazil
-249,Gabriela Silva,37,Brazil
-250,Diego Oliveira,36,United States
-251,Isabela Almeida,25,Argentina
-252,Joao Costa,31,United States
-253,Isabela Oliveira,43,Portugal
-254,Pedro Silva,13,Japan
-255,Sofia Gomes,41,Portugal
-256,Karina Silva,39,United States
-257,Nicolas Carvalho,31,Brazil
-258,Karina Costa,43,Japan
-259,Pedro Pereira,53,Argentina
-260,Elisa Silva,32,Portugal
-261,Hugo Costa,42,Brazil
-262,Elisa Gomes,44,Germany
-263,Nicolas Silva,33,Canada
-264,Tiago Gomes,33,Brazil
-265,Olivia Gomes,41,Brazil
-266,Yara Carvalho,47,Germany
-267,Gabriela Costa,27,Brazil
-268,Carla Souza,20,Brazil
-269,Diego Almeida,41,Germany
-270,Joao Ribeiro,33,Portugal
-271,Quenia Santos,32,Brazil
-272,Pedro Carvalho,31,United States
-273,Lucas Almeida,45,Brazil
-274,Gabriela Santos,44,Brazil
-275,Olivia Lima,31,Brazil
-276,Lucas Pereira,36,Argentina
-277,Hugo Lima,23,Brazil
-278,Marina Lima,32,United States
-279,Hugo Santos,23,Brazil
-280,Felipe Santos,17,Brazil
-281,Isabela Martins,38,Spain
-282,Tiago Oliveira,45,Brazil
-283,Carla Gomes,43,Brazil
-284,Karina Ribeiro,23,Germany
-285,Joao Gomes,50,Mexico
-286,Bruno Lima,28,Germany
-287,Marina Gomes,25,Brazil
-288,Sofia Santos,32,Portugal
-289,Wanda Oliveira,41,Mexico
-290,Pedro Carvalho,24,Portugal
-291,Joao Pereira,42,Brazil
-292,Karina Carvalho,36,United States
-293,Rafael Oliveira,26,United States
-294,Ursula Oliveira,36,United States
-295,Wanda Silva,38,Brazil
-296,Sofia Santos,22,Brazil
-297,Ursula Almeida,28,Canada
-298,Elisa Martins,24,Brazil
-299,Quenia Souza,51,Canada
-300,Sofia Martins,22,Portugal
+usuario_id,nome_completo,email,idade,pais,plano_assinatura,data_cadastro
+1,Ana Silva,ana.silva@movieflix.example,25,Brasil,Básico,2024-02-02
+2,Lucas Oliveira,lucas.oliveira@movieflix.example,32,Portugal,Padrão,2025-03-03
+3,Mariana Santos,mariana.santos@movieflix.example,39,Estados Unidos,Premium,2023-04-04
+4,Pedro Costa,pedro.costa@movieflix.example,46,Brasil,Básico,2024-05-05
+5,Julia Lima,julia.lima@movieflix.example,53,México,Padrão,2025-06-06
+6,Rafael Pereira,rafael.pereira@movieflix.example,60,Argentina,Premium,2023-07-07
+7,Camila Almeida,camila.almeida@movieflix.example,19,Alemanha,Básico,2024-08-08
+8,Bruno Ferreira,bruno.ferreira@movieflix.example,26,Espanha,Padrão,2025-09-09
+9,Beatriz Rocha,beatriz.rocha@movieflix.example,33,Japão,Premium,2023-10-10
+10,Gabriel Mendes,gabriel.mendes@movieflix.example,40,Canadá,Básico,2024-11-11
+11,Larissa Carvalho,larissa.carvalho@movieflix.example,47,Brasil,Padrão,2025-12-12
+12,Thiago Ribeiro,thiago.ribeiro@movieflix.example,54,Portugal,Premium,2023-01-13
+13,Amanda Souza,amanda.souza@movieflix.example,61,Estados Unidos,Básico,2024-02-14
+14,Felipe Gomes,felipe.gomes@movieflix.example,20,Brasil,Padrão,2025-03-15
+15,Isabela Martins,isabela.martins@movieflix.example,27,México,Premium,2023-04-16
+16,Mateus Rodrigues,mateus.rodrigues@movieflix.example,34,Argentina,Básico,2024-05-17
+17,Laura Almeida,laura.almeida@movieflix.example,41,Alemanha,Padrão,2025-06-18
+18,João Barbosa,joao.barbosa@movieflix.example,48,Espanha,Premium,2023-07-19
+19,Sofia Araújo,sofia.araujo@movieflix.example,55,Japão,Básico,2024-08-20
+20,Enzo Castro,enzo.castro@movieflix.example,62,Canadá,Padrão,2025-09-21
+21,Helena Cardoso,helena.cardoso@movieflix.example,21,Brasil,Premium,2023-10-22
+22,Davi Monteiro,davi.monteiro@movieflix.example,28,Portugal,Básico,2024-11-23
+23,Alice Freitas,alice.freitas@movieflix.example,35,Estados Unidos,Padrão,2025-12-24
+24,Miguel Moreira,miguel.moreira@movieflix.example,42,Brasil,Premium,2023-01-25
+25,Manuela Nunes,manuela.nunes@movieflix.example,49,México,Básico,2024-02-26
+26,Arthur Ramos,arthur.ramos@movieflix.example,56,Argentina,Padrão,2025-03-27
+27,Lívia Correia,livia.correia@movieflix.example,63,Alemanha,Premium,2023-04-28
+28,Bernardo Teixeira,bernardo.teixeira@movieflix.example,22,Espanha,Básico,2024-05-01
+29,Valentina Duarte,valentina.duarte@movieflix.example,29,Japão,Padrão,2025-06-02
+30,Heitor Pinheiro,heitor.pinheiro@movieflix.example,36,Canadá,Premium,2023-07-03
+31,Maria Fonseca,maria.fonseca@movieflix.example,43,Brasil,Básico,2024-08-04
+32,Nicolas Campos,nicolas.campos@movieflix.example,50,Portugal,Padrão,2025-09-05
+33,Clara Moura,clara.moura@movieflix.example,57,Estados Unidos,Premium,2023-10-06
+34,Samuel Lopes,samuel.lopes@movieflix.example,64,Brasil,Básico,2024-11-07
+35,Luiza Cunha,luiza.cunha@movieflix.example,23,México,Padrão,2025-12-08
+36,Gustavo Farias,gustavo.farias@movieflix.example,30,Argentina,Premium,2023-01-09
+37,Bianca Tavares,bianca.tavares@movieflix.example,37,Alemanha,Básico,2024-02-10
+38,Caio Machado,caio.machado@movieflix.example,44,Espanha,Padrão,2025-03-11
+39,Rebeca Melo,rebeca.melo@movieflix.example,51,Japão,Premium,2023-04-12
+40,Vinícius Dias,vinicius.dias@movieflix.example,58,Canadá,Básico,2024-05-13
+41,Giovanna Batista,giovanna.batista@movieflix.example,65,Brasil,Padrão,2025-06-14
+42,Leonardo Vieira,leonardo.vieira@movieflix.example,24,Portugal,Premium,2023-07-15
+43,Júlia Fernandes,julia.fernandes@movieflix.example,31,Estados Unidos,Básico,2024-08-16
+44,Daniel Coelho,daniel.coelho@movieflix.example,38,Brasil,Padrão,2025-09-17
+45,Melissa Azevedo,melissa.azevedo@movieflix.example,45,México,Premium,2023-10-18
+46,Eduardo Pires,eduardo.pires@movieflix.example,52,Argentina,Básico,2024-11-19
+47,Nicole Borges,nicole.borges@movieflix.example,59,Alemanha,Padrão,2025-12-20
+48,Henrique Nascimento,henrique.nascimento@movieflix.example,18,Espanha,Premium,2023-01-21
+49,Yasmin Neves,yasmin.neves@movieflix.example,25,Japão,Básico,2024-02-22
+50,Murilo Guimarães,murilo.guimaraes@movieflix.example,32,Canadá,Padrão,2025-03-23
+51,Carolina Brito,carolina.brito@movieflix.example,39,Brasil,Premium,2023-04-24

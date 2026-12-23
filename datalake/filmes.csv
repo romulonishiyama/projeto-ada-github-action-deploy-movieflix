@@ -1,52 +1,24 @@
-filme_id,titulo,genero,ano_lancamento,diretor,imdb_id
-1,The Shawshank Redemption,Drama,1994,Frank Darabont,
-2,The Godfather,Drama,1972,Francis Ford Coppola,
-3,Forrest Gump,Drama,1994,Robert Zemeckis,
-4,Fight Club,Drama,1999,David Fincher,
-5,Parasite,Drama,2019,Bong Joon-ho,
-6,Cidade de Deus,Drama,2002,Fernando Meirelles,
-7,Central do Brasil,Drama,1998,Walter Salles,
-8,Moonlight,Drama,2016,Barry Jenkins,
-9,The Dark Knight,Action,2008,Christopher Nolan,
-10,Mad Max: Fury Road,Action,2015,George Miller,
-11,Gladiator,Action,2000,Ridley Scott,
-12,John Wick,Action,2014,Chad Stahelski,
-13,Die Hard,Action,1988,John McTiernan,
-14,Tropa de Elite,Action,2007,Jose Padilha,
-15,Inception,Sci-Fi,2010,Christopher Nolan,
-16,The Matrix,Sci-Fi,1999,Lana Wachowski,
-17,Interstellar,Sci-Fi,2014,Christopher Nolan,
-18,Blade Runner 2049,Sci-Fi,2017,Denis Villeneuve,
-19,Arrival,Sci-Fi,2016,Denis Villeneuve,
-20,Dune,Sci-Fi,2021,Denis Villeneuve,
-21,Ex Machina,Sci-Fi,2014,Alex Garland,
-22,Superbad,Comedy,2007,Greg Mottola,
-23,The Grand Budapest Hotel,Comedy,2014,Wes Anderson,
-24,Bridesmaids,Comedy,2011,Paul Feig,
-25,Auto da Compadecida,Comedy,2000,Guel Arraes,
-26,Little Miss Sunshine,Comedy,2006,Jonathan Dayton,
-27,The Hangover,Comedy,2009,Todd Phillips,
-28,Get Out,Horror,2017,Jordan Peele,
-29,Hereditary,Horror,2018,Ari Aster,
-30,The Conjuring,Horror,2013,James Wan,
-31,A Quiet Place,Horror,2018,John Krasinski,
-32,The Shining,Horror,1980,Stanley Kubrick,
-33,It,Horror,2017,Andy Muschietti,
-34,Toy Story,Animation,1995,John Lasseter,
-35,Spirited Away,Animation,2001,Hayao Miyazaki,
-36,Coco,Animation,2017,Lee Unkrich,
-37,Spider-Man: Into the Spider-Verse,Animation,2018,Bob Persichetti,
-38,Up,Animation,2009,Pete Docter,
-39,Inside Out,Animation,2015,Pete Docter,
-40,Se7en,Thriller,1995,David Fincher,
-41,The Silence of the Lambs,Thriller,1991,Jonathan Demme,
-42,Gone Girl,Thriller,2014,David Fincher,
-43,Prisoners,Thriller,2013,Denis Villeneuve,
-44,Shutter Island,Thriller,2010,Martin Scorsese,
-45,Memento,Thriller,2000,Christopher Nolan,
-46,Knives Out,Thriller,2019,Rian Johnson,
-47,La La Land,Romance,2016,Damien Chazelle,
-48,Titanic,Romance,1997,James Cameron,
-49,Eternal Sunshine of the Spotless Mind,Romance,2004,Michel Gondry,
-50,Pride & Prejudice,Romance,2005,Joe Wright,
-51,Before Sunrise,Romance,1995,Richard Linklater,
+filme_id,imdb_id,titulo,ano_lancamento,genero,diretor,duracao_minutos,pais,nota_imdb
+1,tt0110912,Pulp Fiction,1994,"Crime, Drama",Quentin Tarantino,154,Estados Unidos,8.8
+2,tt0120737,The Lord of the Rings: The Fellowship of the Ring,2001,"Aventura, Drama, Fantasia",Peter Jackson,178,"Nova Zelândia, Estados Unidos",8.9
+3,tt0167260,The Lord of the Rings: The Return of the King,2003,"Aventura, Drama, Fantasia",Peter Jackson,201,"Nova Zelândia, Estados Unidos",9.0
+4,tt4154796,Avengers: Endgame,2019,"Ação, Aventura, Ficção científica","Anthony Russo, Joe Russo",181,Estados Unidos,8.4
+5,tt1160419,Dune,2021,"Ação, Aventura, Drama",Denis Villeneuve,155,"Canadá, Estados Unidos",8.0
+6,tt15239678,Dune: Part Two,2024,"Ação, Aventura, Drama",Denis Villeneuve,166,"Estados Unidos, Canadá, United Arab Emirates, Hungary, Itália, Nova Zelândia, Jordan",8.4
+7,tt15398776,Oppenheimer,2023,"Biografia, Drama, História",Christopher Nolan,180,"Estados Unidos, Reino Unido",8.2
+8,tt4633694,Spider-Man: Into the Spider-Verse,2018,"Animação, Ação, Aventura","Bob Persichetti, Peter Ramsey, Rodney Rothman",117,Estados Unidos,8.4
+9,tt2380307,Coco,2017,"Animação, Aventura, Drama","Adrian Molina, Lee Unkrich",105,"Estados Unidos, México, Japão",8.4
+10,tt0910970,WALL·E,2008,"Animação, Aventura, Família",Andrew Stanton,98,"Estados Unidos, Japão",8.4
+11,tt0114709,Toy Story,1995,"Animação, Aventura, Comédia",John Lasseter,81,Estados Unidos,8.3
+12,tt2096673,Inside Out,2015,"Animação, Aventura, Comédia","Ronnie Del Carmen, Pete Docter",95,"Estados Unidos, Japão",8.1
+13,tt0172495,Gladiator,2000,"Ação, Aventura, Drama",Ridley Scott,155,"Reino Unido, Malta, Morocco, Estados Unidos",8.5
+14,tt1392190,Mad Max: Fury Road,2015,"Ação, Aventura, Ficção científica",George Miller,120,"Austrália, Estados Unidos",8.1
+15,tt0114369,Seven,1995,"Crime, Drama, Mistério",David Fincher,127,Estados Unidos,8.6
+16,tt0102926,The Silence of the Lambs,1991,"Crime, Drama, Terror",Jonathan Demme,118,Estados Unidos,8.6
+17,tt1130884,Shutter Island,2010,"Mistério, Suspense",Martin Scorsese,138,"Canadá, Estados Unidos",8.2
+18,tt8946378,Knives Out,2019,"Comédia, Crime, Drama",Rian Johnson,130,Estados Unidos,7.9
+19,tt2278388,The Grand Budapest Hotel,2014,"Comédia, Drama",Wes Anderson,99,"Estados Unidos, Alemanha",8.1
+20,tt0829482,Superbad,2007,Comédia,Greg Mottola,113,Estados Unidos,7.6
+21,tt1119646,The Hangover,2009,Comédia,Todd Phillips,100,"Estados Unidos, Alemanha",7.7
+22,tt0861739,Elite Squad,2007,"Ação, Crime, Drama",José Padilha,115,"Brasil, Argentina",8.0
+23,tt0140888,Central Station,1998,Drama,Walter Salles,110,"Brasil, França, Estados Unidos",8.0
