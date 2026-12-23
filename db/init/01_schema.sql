@@ -6,6 +6,8 @@
 -- As tabelas tb_filmes / tb_avaliacoes (schema public) sao criadas pela aplicacao.
 -- =====================================================================
 
+CREATE SCHEMA IF NOT EXISTS public;
+
 CREATE SCHEMA IF NOT EXISTS stg;
 CREATE SCHEMA IF NOT EXISTS dw;
 CREATE SCHEMA IF NOT EXISTS mart;

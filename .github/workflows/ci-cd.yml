@@ -2,18 +2,17 @@ name: CI/CD
 
 on:
   push:
-    branches: [main]
+    branches: [ main ]
   pull_request:
-    branches: [main]
+    branches: [ main ]
 
 env:
-  IMAGE_NAME: ${{ secrets.DOCKERHUB_USERNAME || secrets.DOCKERHUB_USER }}/movieflix
+  IMAGE_NAME: ${{ secrets.DOCKERHUB_USER }}/movieflix
 
 jobs:
   build-test-push:
     runs-on: ubuntu-latest
 
-    # Postgres de apoio para o smoke test (a aplicacao precisa do banco para ficar "UP")
     services:
       postgres:
         image: postgres:16
@@ -71,7 +70,7 @@ jobs:
         if: github.event_name == 'push' && github.ref == 'refs/heads/main'
         uses: docker/login-action@v3
         with:
-          username: ${{ secrets.DOCKERHUB_USERNAME || secrets.DOCKERHUB_USER }}
+          username: ${{ secrets.DOCKERHUB_USER }}
           password: ${{ secrets.DOCKERHUB_TOKEN }}
 
       - name: Publicar imagem multi-arquitetura no Docker Hub

@@ -2,27 +2,28 @@ services:
   db:
     image: postgres:16
     environment:
-      POSTGRES_DB: movieflix
-      POSTGRES_USER: movieflix
-      POSTGRES_PASSWORD: movieflix
+      POSTGRES_DB: ${POSTGRES_DB:-movieflix}
+      POSTGRES_USER: ${POSTGRES_USER:-movieflix}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-movieflix}
     ports:
-      - "5432:5432"
+      - "${DB_PORT:-5432}:5432"
     volumes:
       - pgdata:/var/lib/postgresql/data
       # Executado apenas na primeira inicializacao do volume: cria schemas stg/dw/mart
       - ./db/init:/docker-entrypoint-initdb.d:ro
     healthcheck:
-      test: ["CMD-SHELL", "pg_isready -U movieflix -d movieflix"]
+      test: [ "CMD-SHELL", "pg_isready -U $$POSTGRES_USER -d $$POSTGRES_DB" ]
       interval: 5s
       timeout: 3s
       retries: 10
 
   app:
+    build: .
     image: romulonishiyama/movieflix:latest
     environment:
-      SPRING_DATASOURCE_URL: jdbc:postgresql://db:5432/movieflix
-      SPRING_DATASOURCE_USERNAME: movieflix
-      SPRING_DATASOURCE_PASSWORD: movieflix
+      SPRING_DATASOURCE_URL: jdbc:postgresql://db:5432/${POSTGRES_DB:-movieflix}
+      SPRING_DATASOURCE_USERNAME: ${POSTGRES_USER:-movieflix}
+      SPRING_DATASOURCE_PASSWORD: ${POSTGRES_PASSWORD:-movieflix}
     depends_on:
       db:
         condition: service_healthy
@@ -32,7 +33,7 @@ services:
   nginx:
     image: nginx:1.27-alpine
     ports:
-      - "80:80"
+      - "${HTTP_PORT:-80}:80"
     command:
       - /bin/sh
       - -c
@@ -56,17 +57,17 @@ services:
   # ETL: Data Lake (CSV) -> Data Warehouse (PostgreSQL). Uso: docker compose run --rm etl
   etl:
     image: postgres:16
-    profiles: ["etl"]
+    profiles: [ "etl" ]
     environment:
       PGHOST: db
-      PGDATABASE: movieflix
-      PGUSER: movieflix
-      PGPASSWORD: movieflix
+      PGDATABASE: ${POSTGRES_DB:-movieflix}
+      PGUSER: ${POSTGRES_USER:-movieflix}
+      PGPASSWORD: ${POSTGRES_PASSWORD:-movieflix}
     volumes:
       - ./datalake:/datalake:ro
       - ./etl:/etl:ro
     working_dir: /etl
-    command: ["psql", "-v", "ON_ERROR_STOP=1", "-f", "/etl/load_dw.sql"]
+    command: [ "psql", "-v", "ON_ERROR_STOP=1", "-f", "/etl/load_dw.sql" ]
     depends_on:
       db:
         condition: service_healthy

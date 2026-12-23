@@ -1,122 +1,341 @@
 # MovieFlix Analytics
 
-Plataforma simples de cadastro e avaliação de filmes + fluxo de dados que simula **Data Lake → Data Warehouse → Data Mart**.
+Plataforma de cadastro e avaliação de filmes com dashboard analítico. O projeto integra uma API Spring Boot, PostgreSQL, Nginx e um fluxo de dados **Data Lake → Staging → Data Warehouse → Data Mart**.
 
-## Arquitetura
+## Tecnologias
 
-```
-                      ┌────────────────────── Docker Compose ──────────────────────┐
- Usuário ──HTTP:80──► │  Nginx (proxy reverso) ──► App Spring Boot :8080 ──► PostgreSQL │
- (DNS/DuckDNS)        │                                  (app_movies, app_ratings)  │
-                      │                                                  │          │
-                      │  ETL (psql) ◄── datalake/*.csv                   ▼          │
-                      │      └────────► stg.* ─► dw.* ─► mart.* (views)  (mesmo BD) │
-                      └─────────────────────────────────────────────────────────────┘
-
- GitHub ──push──► GitHub Actions: mvn verify → docker build → smoke test → push Docker Hub
-```
-
-| Camada | Onde | Descrição |
-|---|---|---|
-| Aplicação | `src/` | Spring Boot 3 (Java 21): Web, Data JPA, Validation, Actuator, driver PostgreSQL. API REST + página HTML em `/`. |
-| Container | `Dockerfile` | Multi-stage: Maven/JDK 21 (build) → JRE 21 (runtime), roda como usuário não-root. |
-| Proxy | `nginx/default.conf` | Nginx como proxy reverso para `app:8080`. A app não é exposta diretamente. |
-| CI/CD | `.github/workflows/ci-cd.yml` | Testes JUnit → build da imagem → smoke test em `/actuator/health` → push no Docker Hub. |
-| Data Lake | `datalake/` | CSVs brutos: `movies.csv`, `users.csv`, `ratings.csv` (inclui linhas sujas de propósito). |
-| Staging/DW | `db/init/01_schema.sql`, `etl/load_dw.sql` | Schema `stg` (texto cru) e `dw` (tipado, com PK/FK/CHECK/UNIQUE). ETL faz limpeza e carga. |
-| Data Mart | schema `mart` | Views de negócio sobre o DW. |
-| Consultas | `sql/analytics.sql` | Perguntas de negócio respondidas em SQL. |
+- Java 21 e Spring Boot 3
+- Maven
+- PostgreSQL 16
+- Docker e Docker Compose
+- Nginx
+- JUnit 5 e H2
+- GitHub Actions
 
 ## Como rodar
 
-Pré-requisito: Docker + Docker Compose.
+### Docker Compose
+
+Pré-requisitos: Docker e Docker Compose.
 
 ```bash
-# 1. Sobe banco, aplicação e Nginx
 docker compose up -d --build
-
-# 2. Aplicação (via Nginx)
-open http://localhost            # página web
-curl http://localhost/actuator/health
-
-# 3. Carrega o Data Lake no Data Warehouse (ETL CSV -> PostgreSQL)
-docker compose run --rm etl
-
-# 4. Consultas analíticas / Data Mart
-docker compose exec -T db psql -U movieflix -d movieflix < sql/analytics.sql
+docker compose ps
 ```
 
-> Os schemas `stg`/`dw`/`mart` são criados apenas na **primeira** subida do volume. Para recriar do zero: `docker compose down -v`.
+Acesse:
 
-### API
+- Catálogo: http://localhost
+- Dashboard: http://localhost/analytics.html
+- Health check: http://localhost/actuator/health
+- Swagger: http://localhost/swagger-ui/index.html
+
+Carregue o Data Lake no Data Warehouse:
+
+```bash
+docker compose run --rm etl
+```
+
+Remova os containers mantendo os dados:
+
+```bash
+docker compose down
+```
+
+Remova também o volume do banco:
+
+```bash
+docker compose down -v
+```
+
+### Desenvolvimento local
+
+Pré-requisitos: Java 21, Maven e PostgreSQL 16.
+
+#### 1. Criar o banco `movieflix`
+
+Conecte-se ao PostgreSQL:
+
+```bash
+psql -U postgres -d postgres
+```
+
+Dentro do prompt `postgres=#`, execute:
+
+```sql
+-- Cria o usuário caso ainda não exista
+DO $$
+BEGIN
+  IF NOT EXISTS (SELECT 1 FROM pg_roles WHERE rolname = 'movieflix') THEN
+    CREATE ROLE movieflix LOGIN PASSWORD 'movieflix';
+  ELSE
+    ALTER ROLE movieflix WITH LOGIN PASSWORD 'movieflix';
+  END IF;
+END
+$$;
+
+-- Apaga uma instalação anterior, se houver
+DROP DATABASE IF EXISTS movieflix WITH (FORCE);
+
+-- Cria o banco novo
+CREATE DATABASE movieflix OWNER movieflix;
+
+\q
+```
+
+> `DROP DATABASE` apaga todas as tabelas e dados de `movieflix`. Use apenas quando quiser recriar o banco do zero.
+
+#### 2. Executar a aplicação
+
+Na raiz do projeto:
+
+```bash
+export SPRING_DATASOURCE_URL=jdbc:postgresql://localhost:5432/movieflix
+export SPRING_DATASOURCE_USERNAME=movieflix
+export SPRING_DATASOURCE_PASSWORD=movieflix
+mvn spring-boot:run
+```
+
+A aplicação fica disponível em:
+
+- http://localhost:8080
+- http://localhost:8080/analytics.html
+- http://localhost:8080/swagger-ui/index.html
+
+#### 3. Inicializar os dados analíticos
+
+Ainda na raiz do projeto, execute:
+
+```bash
+psql -h localhost -p 5432 -U movieflix -d movieflix \
+  -v ON_ERROR_STOP=1 -f db/init/01_schema.sql
+
+sed "s|/datalake|$(pwd)/datalake|g" etl/load_dw.sql |
+psql -h localhost -p 5432 -U movieflix -d movieflix \
+  -v ON_ERROR_STOP=1
+```
+
+Para gerar novamente os CSVs do Data Lake:
+
+```bash
+mvn compile exec:java \
+  -Dexec.mainClass=br.com.movieflix.datalake.GenerateDatalake
+```
+
+## Configuração
+
+O `docker-compose.yml` possui valores padrão e funciona sem arquivo adicional.
+
+Para personalizar portas, banco ou credenciais, crie um `.env` a partir do exemplo:
+
+```bash
+cp .env.example .env
+```
+
+| Variável | Padrão | Uso |
+|---|---:|---|
+| `HTTP_PORT` | `80` | Porta HTTP do Nginx |
+| `DB_PORT` | `5432` | Porta externa do PostgreSQL |
+| `POSTGRES_DB` | `movieflix` | Nome do banco |
+| `POSTGRES_USER` | `movieflix` | Usuário do banco |
+| `POSTGRES_PASSWORD` | `movieflix` | Senha do banco |
+
+Depois reinicie:
+
+```bash
+docker compose up -d --build
+```
+
+Os schemas analíticos são criados na primeira inicialização do volume PostgreSQL. Para recriar tudo:
+
+```bash
+docker compose down -v
+docker compose up -d --build
+```
+
+## Arquitetura
+
+```text
+Usuário
+  └─► Nginx :HTTP_PORT
+        └─► Spring Boot :8080
+              └─► PostgreSQL
+                    ├─ public  (tabelas da API)
+                    ├─ stg     (dados CSV brutos)
+                    ├─ dw      (dados tipados e validados)
+                    └─ mart    (views analíticas)
+
+Data Lake (datalake/*.csv)
+  └─► ETL (psql)
+        └─► Data Warehouse
+              └─► Data Mart
+```
+
+### Proxy reverso (Nginx)
+
+O Nginx recebe as requisições na porta configurada por `HTTP_PORT` e encaminha para `app:8080`. As páginas, a API e o health check ficam disponíveis sem expor diretamente o Spring Boot.
+
+## Banco de dados
+
+- `public`: filmes e avaliações da aplicação.
+- `stg`: staging em texto, espelho dos CSVs.
+- `dw`: Data Warehouse tipado, com chave primária, chave estrangeira e validações.
+- `mart`: views de negócio usadas pelo dashboard e pela API.
+
+Arquivos relacionados:
+
+- `db/init/00_schema_permissions.sh`
+- `db/init/01_schema.sql`
+- `etl/load_dw.sql`
+- `sql/analytics.sql`
+
+## Arquitetura de Dados (Data Lake, ETL, DW e Data Mart)
+
+### Data Lake
+
+Os dados brutos ficam em:
+
+- `datalake/filmes.csv`
+- `datalake/usuarios.csv`
+- `datalake/avaliacoes.csv`
+
+Para gerar novamente os dados sintéticos:
+
+```bash
+mvn compile exec:java \
+  -Dexec.mainClass=br.com.movieflix.datalake.GenerateDatalake
+```
+
+### Executar o ETL (Data Lake → Data Warehouse)
+
+Com o Docker Compose ativo:
+
+```bash
+docker compose run --rm etl
+```
+
+O ETL:
+
+1. limpa as tabelas de staging;
+2. copia os três CSVs;
+3. converte os dados para o Data Warehouse;
+4. descarta notas inválidas, usuários ou filmes inexistentes e duplicidades;
+5. atualiza o Data Mart.
+
+Execute o ETL depois de alterar os CSVs ou recriar o DW.
+
+## API (GET, POST) e curls
+
+### Filmes e avaliações
 
 | Método | Rota | Descrição |
 |---|---|---|
-| POST | `/api/movies` | Cadastra filme `{"title","genre","releaseYear","director"}` |
-| GET | `/api/movies` | Lista filmes com nota média e nº de avaliações |
-| GET | `/api/movies/{id}` | Detalhe do filme |
-| POST | `/api/movies/{id}/ratings` | Avalia com nota 1–5 `{"score":5,"reviewer":"ana"}` |
-| GET | `/api/movies/{id}/ratings` | Lista avaliações do filme |
+| `GET` | `/api/filmes` | Lista filmes |
+| `GET` | `/api/filmes/{id}` | Busca um filme |
+| `POST` | `/api/filmes` | Cadastra um filme |
+| `GET` | `/api/filmes/{id}/avaliacoes` | Lista avaliações |
+| `POST` | `/api/filmes/{id}/avaliacoes` | Cadastra uma avaliação |
+| `GET` | `/actuator/health` | Verifica a saúde da aplicação |
+
+Exemplo:
 
 ```bash
-curl -X POST http://localhost/api/movies -H 'Content-Type: application/json' \
-  -d '{"title":"Matrix","genre":"Sci-Fi","releaseYear":1999,"director":"Wachowski"}'
-curl -X POST http://localhost/api/movies/1/ratings -H 'Content-Type: application/json' \
-  -d '{"score":5,"reviewer":"ana"}'
+curl -X POST http://localhost/api/filmes \
+  -H 'Content-Type: application/json' \
+  -d '{"titulo":"Matrix","genero":"Sci-Fi","anoLancamento":1999,"diretor":"Wachowski"}'
+
+curl http://localhost/api/filmes
+
+curl -X POST http://localhost/api/filmes/1/avaliacoes \
+  -H 'Content-Type: application/json' \
+  -d '{"score":5,"avaliador":"ana"}'
+
+curl http://localhost/api/filmes/1/avaliacoes
+curl http://localhost/actuator/health
 ```
 
-### Testes locais (sem Docker)
+### Endpoints REST de Analytics e Dashboard
 
 ```bash
-mvn verify        # JUnit com H2 em memória
+curl http://localhost/api/analytics
 ```
 
-## Pipeline CI/CD
+O endpoint retorna:
 
-Workflow: `.github/workflows/ci-cd.yml` (roda em push/PR para `main`).
+- resumo com totais de filmes, usuários e avaliações;
+- cinco filmes mais populares;
+- média por gênero;
+- top 10 por gênero;
+- média por faixa etária;
+- avaliações por país.
 
-1. `mvn verify` (JUnit).
-2. Build da imagem Docker.
-3. Smoke test: sobe o container ao lado de um Postgres (service container) e espera `/actuator/health` retornar `UP`.
-4. Build multi-arquitetura com Docker Buildx/QEMU (`linux/amd64` e `linux/arm64`).
-5. Push para o Docker Hub (`:latest` e `:<sha>`), **somente em push na `main`**.
+A página `http://localhost/analytics.html` consulta esse endpoint ao abrir e ao clicar em **Atualizar dados**.
 
-Configure em *Settings → Secrets and variables → Actions*:
+Dados cadastrados pela API ficam em `public`, não no DW. Execute o ETL para atualizá-los no Data Mart.
 
-| Secret | Valor |
-|---|---|
-| `DOCKERHUB_USERNAME` | seu usuário no Docker Hub |
-| `DOCKERHUB_TOKEN` | Access Token criado em Docker Hub → Account Settings → Security |
+## Consultas Analíticas via SQL (Data Mart)
 
-## Fluxo de dados
+Execute todas as consultas de `sql/analytics.sql`:
 
-1. **Data Lake** – `datalake/*.csv`, dados brutos como chegam. Regenere com `python3 scripts/generate_datalake.py` (sintético, seed fixa) ou enriqueça com a API OMDb: `OMDB_API_KEY=... python3 scripts/generate_datalake.py --omdb`.
-2. **Staging** – o ETL copia os CSVs (`\copy`) para `stg.*` como texto, sem validação.
-3. **Data Warehouse** – o ETL converte tipos e descarta linhas inválidas: nota fora de 1–5 ou vazia, usuário/filme inexistente, par usuário/filme duplicado. O resumo da carga mostra lidas × carregadas (ex.: ratings 3006 → 3000).
-4. **Data Mart** (views em `mart`):
-   - `vw_top10_movies_by_genre` – top 10 por gênero (mín. 5 avaliações)
-   - `vw_avg_rating_by_age_group` – nota média por faixa etária
-   - `vw_ratings_by_country` – avaliações por país
-5. **Consultas** (`sql/analytics.sql`): 5 filmes mais populares, gênero com melhor média, país que mais avalia.
+```bash
+docker compose exec -T db psql -U movieflix -d movieflix < sql/analytics.sql
+```
 
-## Domínio / DNS (opcional)
+Consulte diretamente:
 
-1. Crie um subdomínio gratuito em [duckdns.org](https://www.duckdns.org) apontando para o IP público do servidor.
-2. Em `nginx/default.conf`, troque `server_name _;` pelo seu domínio.
-3. `docker compose up -d` no servidor (porta 80 liberada no firewall).
+```bash
+docker compose exec db psql -U movieflix -d movieflix \
+  -c "SELECT * FROM dw.avaliacoes LIMIT 10;"
+
+docker compose exec db psql -U movieflix -d movieflix \
+  -c "SELECT * FROM mart.vw_top10_filmes_por_genero LIMIT 10;"
+
+docker compose exec db psql -U movieflix -d movieflix \
+  -c "SELECT * FROM mart.vw_nota_media_por_faixa_etaria;"
+
+docker compose exec db psql -U movieflix -d movieflix \
+  -c "SELECT * FROM mart.vw_avaliacoes_por_pais;"
+```
+
+## Testes
+
+```bash
+mvn verify
+```
+
+Os testes JUnit usam H2 em memória e não dependem de PostgreSQL externo.
+
+## CI/CD
+
+O workflow em `.github/workflows/ci-cd.yml` executa em pull requests e pushes para `main`:
+
+1. `mvn -B verify`;
+2. build da imagem Docker;
+3. smoke test com PostgreSQL;
+4. publicação no Docker Hub em pushes para `main`.
+
+Configure em **Settings → Secrets and variables → Actions**:
+
+- `DOCKERHUB_USER`: usuário do Docker Hub;
+- `DOCKERHUB_TOKEN`: token de acesso do Docker Hub.
 
 ## Estrutura
 
-```
+```text
 .
-├── src/                       # aplicação Spring Boot + testes
+├── src/main/java/br/com/movieflix/
+│   ├── filme/                 # cadastro e listagem
+│   ├── rating/                # avaliações
+│   ├── analytics/             # API e consultas do DW/Mart
+│   └── datalake/              # geração dos CSVs
+├── src/main/resources/static/
+│   ├── index.html             # catálogo
+│   └── analytics.html         # dashboard
+├── datalake/                  # CSV do Data Lake
+├── db/init/                   # inicialização do PostgreSQL
+├── etl/load_dw.sql            # carga Staging → DW
+├── sql/analytics.sql          # consultas analíticas
 ├── Dockerfile
-├── docker-compose.yml         # db + app + nginx (+ etl via profile)
-├── nginx/default.conf
-├── .github/workflows/ci-cd.yml
-├── datalake/                  # CSVs brutos
-├── db/init/01_schema.sql      # stg, dw, mart
-├── etl/load_dw.sql            # CSV -> staging -> DW
-├── sql/analytics.sql
-└── scripts/generate_datalake.py
-```
+├── docker-compose.yml
+├── .env.example
+└── pom.xml
