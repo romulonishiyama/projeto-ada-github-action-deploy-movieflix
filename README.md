@@ -1,4 +1,4 @@
-# MovieFlix Analytics
+# MovieFlix
 
 Plataforma de cadastro e avaliação de filmes com dashboard analítico. O projeto integra uma API Spring Boot, PostgreSQL, Nginx e um fluxo de dados **Data Lake → Staging → Data Warehouse → Data Mart**.
 
@@ -19,7 +19,7 @@ Plataforma de cadastro e avaliação de filmes com dashboard analítico. O proje
 Pré-requisitos: Docker e Docker Compose.
 
 ```bash
-docker compose up -d --build
+docker compose up -d
 docker compose ps
 ```
 
@@ -122,58 +122,9 @@ mvn compile exec:java \
   -Dexec.mainClass=br.com.movieflix.datalake.GenerateDatalake
 ```
 
-## Configuração
-
-O `docker-compose.yml` possui valores padrão e funciona sem arquivo adicional.
-
-Para personalizar portas, banco ou credenciais, crie um `.env` a partir do exemplo:
-
-```bash
-cp .env.example .env
-```
-
-| Variável | Padrão | Uso |
-|---|---:|---|
-| `HTTP_PORT` | `80` | Porta HTTP do Nginx |
-| `DB_PORT` | `5432` | Porta externa do PostgreSQL |
-| `POSTGRES_DB` | `movieflix` | Nome do banco |
-| `POSTGRES_USER` | `movieflix` | Usuário do banco |
-| `POSTGRES_PASSWORD` | `movieflix` | Senha do banco |
-
-Depois reinicie:
-
-```bash
-docker compose up -d --build
-```
-
-Os schemas analíticos são criados na primeira inicialização do volume PostgreSQL. Para recriar tudo:
-
-```bash
-docker compose down -v
-docker compose up -d --build
-```
-
-## Arquitetura
-
-```text
-Usuário
-  └─► Nginx :HTTP_PORT
-        └─► Spring Boot :8080
-              └─► PostgreSQL
-                    ├─ public  (tabelas da API)
-                    ├─ stg     (dados CSV brutos)
-                    ├─ dw      (dados tipados e validados)
-                    └─ mart    (views analíticas)
-
-Data Lake (datalake/*.csv)
-  └─► ETL (psql)
-        └─► Data Warehouse
-              └─► Data Mart
-```
-
 ### Proxy reverso (Nginx)
 
-O Nginx recebe as requisições na porta configurada por `HTTP_PORT` e encaminha para `app:8080`. As páginas, a API e o health check ficam disponíveis sem expor diretamente o Spring Boot.
+O Nginx recebe as requisições na porta configurada em `80` e encaminha para `app:8080`. As páginas, a API e o health check ficam disponíveis sem expor diretamente o Spring Boot.
 
 ## Banco de dados
 
